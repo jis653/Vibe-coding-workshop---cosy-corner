@@ -1,0 +1,50 @@
+:root{--bg:#E7EFE6;--bg2:#DCE8DA;--cream:#FAF8F2;--ink:#24382A;--sage:#C5D4C2;--butter:#F6D860;--butter2:#ECC639;--dark:#232B1D}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
+[hidden]{display:none!important}
+.btn{background:var(--butter);color:var(--dark);border:0;border-radius:999px;padding:.6rem 1.2rem;font:700 1rem "Nunito Sans",sans-serif;cursor:pointer}
+.btn:hover{background:var(--butter2)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+#home{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:2.5rem;text-align:center;padding:1rem;background:radial-gradient(circle at 50% 45%,var(--cream),var(--bg) 70%)}
+.brand{font-size:clamp(3rem,13vw,10rem);font-weight:900}
+.brand span{display:block;white-space:nowrap}
+.brand svg{width:.95em;height:1.25em;vertical-align:-.12em;overflow:visible}
+#home .btn{font-size:1.25rem;padding:.9rem 3rem}
+.steam path{fill:none;stroke:#7f9a83;stroke-width:4;stroke-linecap:round;opacity:0;animation:steam 3s ease-in-out infinite}
+.steam path:nth-child(2){animation-delay:1s}.steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translate(0,12px);filter:blur(0)}40%{opacity:.85}100%{opacity:0;transform:translate(6px,-22px);filter:blur(3px)}}
+header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;padding:.8rem 4vw;background:var(--cream);border-bottom:1px solid var(--sage)}
+a{color:var(--ink);font-weight:700}
+.wrap{max-width:1150px;margin:auto;padding:1.5rem 4vw 9rem}
+.cols{display:grid;grid-template-columns:1fr 330px;gap:1.5rem;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1rem;margin-top:1rem}
+.item{background:var(--cream);border:1px solid var(--sage);border-radius:22px 22px 8px 8px;padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.item h3{font-size:1.15rem;flex:1}
+.tag{align-self:start;background:var(--bg2);border-radius:99px;padding:0 .7rem;font-size:.8rem}
+.row{display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.step{display:flex;align-items:center}
+.step button{width:2rem;height:2rem;border:1px solid var(--sage);background:var(--bg);color:var(--ink);border-radius:50%;cursor:pointer;font-weight:700}
+.step input{width:2.6rem;text-align:center;border:0;background:none;color:inherit;font:inherit}
+.panel{background:var(--cream);border:1px solid var(--sage);border-radius:20px;padding:1.2rem}
+aside.panel{position:sticky;top:5rem;max-height:calc(100vh - 6rem);overflow:auto}
+ul{list-style:none;padding:0}
+li{border-bottom:1px dashed var(--sage);padding:.6rem 0}
+.link{background:none;border:0;color:var(--ink);text-decoration:underline;cursor:pointer}
+#notice{min-height:1.5em;font-weight:700}
+#bill{max-width:720px;margin:auto}
+table{width:100%;border-collapse:collapse;margin:1rem 0}
+th,td{text-align:right;padding:.5rem .25rem;border-bottom:1px dashed var(--sage)}
+th:first-child,td:first-child{text-align:left}
+tfoot th,tfoot td{border:0}
+.total{font:900 1.4rem Fraunces,serif}
+#ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+#ambient .cup{position:absolute;left:8px;bottom:8px;width:90px;height:110px;overflow:visible}
+.flower{position:absolute;left:0;top:0;width:30px;animation:drift 26s ease-in-out infinite}
+.flower g{transform-origin:20px 20px;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{transform:translate(4vw,12vh)}20%{transform:translate(55vw,6vh)}40%{transform:translate(88vw,48vh)}60%{transform:translate(60vw,82vh)}80%{transform:translate(14vw,55vh)}}
+@media(max-width:800px){.cols{grid-template-columns:1fr}aside.panel{position:static;max-height:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.steam path{opacity:.6}.flower{display:none}}
+@media print{*{animation:none!important}body{background:#fff;min-height:0}header,#ambient,.noprint{display:none!important}.wrap{padding:0}#bill{border:0;max-width:none}}

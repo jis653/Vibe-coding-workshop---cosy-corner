@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cosy Corner</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="cup" viewBox="0 0 100 130" overflow="visible">
+  <g class="steam"><path d="M28 48c-12-12 12-20 0-36"/><path d="M45 48c-12-12 12-22 0-40"/><path d="M62 48c-12-12 12-20 0-36"/></g>
+  <path d="M75 70h8a14 14 0 010 30h-10" fill="none" stroke="#24382A" stroke-width="8"/>
+  <path d="M10 62h70v30a35 35 0 01-70 0z" fill="#24382A"/>
+  <ellipse cx="45" cy="62" rx="35" ry="9" fill="#FAF8F2" stroke="#24382A" stroke-width="4"/>
+  <ellipse cx="45" cy="63" rx="28" ry="5" fill="#8a5a35"/>
+  <path d="M45 95c-18-12-6-22 0-13 6-9 18 1 0 13z" fill="#F6D860"/>
+ </symbol>
+</svg>
+
+<main id="home">
+ <h1 class="brand" tabindex="-1" aria-label="Cosy Corner">
+  <span aria-hidden="true">C<svg viewBox="0 0 100 130"><use href="#cup"/></svg>SY</span>
+  <span aria-hidden="true">CORNER</span>
+ </h1>
+ <a class="btn" href="#menu">Enter</a>
+</main>
+
+<div id="menu" hidden>
+ <header><a href="#home">Back to welcome</a><a href="#basket" id="badge"></a></header>
+ <main class="wrap cols">
+  <section aria-labelledby="mh"><h2 id="mh" tabindex="-1">Today’s menu</h2><div class="grid" id="items"></div></section>
+  <aside class="panel" id="basket" tabindex="-1" aria-labelledby="bh">
+   <h2 id="bh">Your basket</h2><ul id="lines"></ul>
+   <p class="row total"><span>Subtotal</span><span id="sub"></span></p>
+   <button class="btn" id="buy" style="width:100%">Buy Cart</button>
+   <p id="notice" role="status"></p>
+  </aside>
+ </main>
+</div>
+
+<div id="receipt" hidden>
+ <header><a href="#menu">Back to menu</a><strong>Cosy Corner</strong></header>
+ <main class="wrap">
+  <article class="panel" id="bill"></article>
+ </main>
+</div>
+
+<div id="ambient" aria-hidden="true" hidden><svg class="cup" viewBox="0 0 100 130"><use href="#cup"/></svg></div>
+
+<script src="app.js"></script>
+</body>
+</html>
